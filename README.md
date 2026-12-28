@@ -3,6 +3,8 @@
 TypeScript / React / Vite フロントエンドと Python / FastAPI 盤面アナライザを組み合わせたブラウザテトリスです。  
 解析APIを無効化したローカルモード（オフラインフォールバック）にも対応しており、Cloudflare Pages での単体公開が可能です。
 
+アクセスリンク： [https://tetris-tspy.pages.dev/](https://tetris-tspy.pages.dev/)
+
 ## 主な機能
 
 - **ゲームモード**: エンドレス / 40L スプリント / 2分 タイムアタック
