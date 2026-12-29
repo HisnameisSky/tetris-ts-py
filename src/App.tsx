@@ -138,6 +138,12 @@ export function App() {
     id: number;
   } | null>(null);
 
+  const elapsedMsRef = useRef<number>(0);
+
+    useEffect(() => {
+      elapsedMsRef.current = elapsedMs;
+    }, [elapsedMs]);
+
   const lastWasRotationRef = useRef<boolean>(false);
   const [b2bStreak, setB2bStreak] = useState<number>(0);
   const [dasArrPreset, setDasArrPreset] = useState<DasArrPresetKey>(
@@ -321,6 +327,7 @@ export function App() {
   );
 
   const startNewGame = useCallback(() => {
+    elapsedMsRef.current = 0;
     resetAnalysisFeedback();
     clearLockTimer();
     lockResetsRef.current = 0;
@@ -665,7 +672,7 @@ export function App() {
           nextScore,
           nextLines,
           analysis?.rank ?? fallbackRank,
-          `${formatDuration(elapsedMs)} で40ライン達成！`
+          `${formatDuration(elapsedMsRef.current)} で40ライン達成！`
         );
       }
     },
@@ -676,7 +683,6 @@ export function App() {
       bombs,
       clearLockTimer,
       comboCount,
-      elapsedMs,
       gameMode,
       highScore,
       level,
